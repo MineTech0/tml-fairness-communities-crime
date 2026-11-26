@@ -11,6 +11,8 @@ without any fairness intervention.
 | `assignment1_communities_crime.ipynb` | The notebook, already executed, so the outputs are visible on GitHub |
 | `data/communities.data` | The raw UCI Communities and Crime data (1 994 communities × 128 attributes) |
 | `data/communities.names` | The original dataset documentation, with variable descriptions |
+| `map.html` | Interactive map of the model's predictions on an OpenStreetMap background. Download it and open it in a browser; you can zoom and switch views from the dropdown |
+| `data/geo/Gaz_places_national.txt` | US Census Bureau 2010 place gazetteer, used for community coordinates |
 | `requirements.txt` | Python packages |
 
 ## What the notebook does
@@ -26,6 +28,7 @@ without any fairness intervention.
 8. Trains 8 baseline classifiers and a dummy model, and reports accuracy and discrimination for each
 9. Tests "fairness through unawareness" by retraining without the race columns
 10. Checks robustness with repeated CV and bootstrap confidence intervals
+11. Builds an interactive map of out-of-fold predictions and false positives (OpenStreetMap, Plotly)
 
 **Prediction task:** `y = 1` if `ViolentCrimesPerPop` is in the top 30 %.
 **Sensitive attribute:** `A = 1` if `racepctblack > 0.06` (normalised).
@@ -45,3 +48,7 @@ Redmond, M. (2009). *Communities and Crime* [Dataset]. UCI Machine Learning Repo
 https://doi.org/10.24432/C53W3X. The dataset is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The files in `data/` are redistributed
 unchanged.
+
+The community coordinates come from the US Census Bureau 2010 Gazetteer (places), which is in the public domain:
+https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html.
+Map tiles are © OpenStreetMap contributors.
